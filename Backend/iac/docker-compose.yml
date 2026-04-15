@@ -1,0 +1,26 @@
+services:
+
+  web01:
+    build: ../../Frontend/web/Web01
+    ports:
+      - "4001:80"
+    container_name: web01
+
+  api01:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./src/api:/app
+    command: node /app/index.js
+    ports:
+      - "4002:4002"
+    container_name: api01
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: testdb
+    ports:
+      - "4003:3306"
+    container_name: db
